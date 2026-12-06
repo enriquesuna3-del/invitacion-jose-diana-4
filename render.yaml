@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: boda-jose-y-diana
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: GUNICORN_CMD_ARGS
+        value: "--bind 0.0.0.0:10000"
