@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="1"><title>Cuenta regresiva</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Plus+Jakarta+Sans:wght@500;600&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;background:#284642;color:#f4eee1;font-family:'Plus Jakarta Sans',sans-serif}.counter{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}.unit{background:#1b312ecc;border:1px solid #f4eee126;border-radius:24px;padding:28px 10px;text-align:center;min-width:0}.number{font-family:'Cormorant Garamond',serif;font-size:60px;font-weight:600;line-height:1;margin-bottom:8px;font-variant-numeric:tabular-nums}.label{font-size:12px;text-transform:uppercase;letter-spacing:.25em;color:#8aa39b}.unit:last-child{background:#f4eee1;color:#284642}.unit:last-child .label{color:#284642bf;font-weight:600}@media(max-width:639px){.counter{grid-template-columns:repeat(2,1fr);gap:14px}.unit{padding:20px 10px}.number{font-size:48px}.label{font-size:11px}}</style></head>
+<body><div class="counter" aria-label="Tiempo restante hasta el 18 de diciembre">
+{% for label in ['Días','Horas','Minutos','Segundos'] %}<div class="unit"><div class="number">{{ values[loop.index0] }}</div><div class="label">{{ label }}</div></div>{% endfor %}
+</div></body></html>
