@@ -1,12 +1,14 @@
 from datetime import datetime
 from zoneinfo import ZoneInfo
 from urllib.parse import urlencode
-from flask import Flask, render_template, request, redirect, abort, make_response
+from flask import Flask, render_template, request, abort, make_response
 
 app = Flask(__name__)
 app.config['MAX_CONTENT_LENGTH'] = 16384
+
 WHATSAPP = '593958867701'
-WEDDING_DATE = datetime(2026, 12, 18, 0, 0, tzinfo=ZoneInfo('America/Guayaquil'))
+ECUADOR = ZoneInfo('America/Guayaquil')
+WEDDING_DATE = datetime(2026, 12, 18, 9, 0, tzinfo=ECUADOR)
 
 @app.get('/')
 def index():
@@ -14,11 +16,14 @@ def index():
 
 @app.get('/contador')
 def countdown():
-    remaining = max(0, int((WEDDING_DATE - datetime.now(ZoneInfo('America/Guayaquil'))).total_seconds()))
+    remaining = max(0, int((WEDDING_DATE - datetime.now(ECUADOR)).total_seconds()))
     days, remainder = divmod(remaining, 86400)
     hours, remainder = divmod(remainder, 3600)
     minutes, seconds = divmod(remainder, 60)
-    response = make_response(render_template('contador.html', values=[f'{days:02}', f'{hours:02}', f'{minutes:02}', f'{seconds:02}'], finished=remaining == 0))
+    response = make_response(render_template(
+        'contador.html',
+        values=[f'{days:02}', f'{hours:02}', f'{minutes:02}', f'{seconds:02}'],
+    ))
     response.headers['Cache-Control'] = 'no-store'
     return response
 
@@ -28,18 +33,41 @@ def confirmar():
     attendance = request.form.get('asistencia', '')
     count = request.form.get('personas', '')
     wishes = request.form.get('mensaje', '').strip()
-    if not name or len(name)>100 or attendance not in ['Sí, allí estaré', 'No podré asistir'] or count not in ['1','2','3','4'] or len(wishes)>1000:
+
+    if (not name or len(name) > 100
+            or attendance not in ['Sí, allí estaré', 'No podré asistir']
+            or count not in ['1', '2', '3', '4']
+            or len(wishes) > 1000):
         abort(400, 'Revisa el nombre, la asistencia, las personas y el mensaje. Vuelve atrás y corrige el formulario.')
-    message = f'¡Hola, José y Diana! Soy {name}.\nConfirmación de la boda del 18 de diciembre de 2026:\nAsistencia: {attendance}.\nPersonas: {count}.\nCeremonia: Prefectura de San José de Areocuar.\nRecepción: Club Ítalo Venezolano.\nHora: por confirmar.'
+
+    message = (
+        f'¡Hola, José y Diana! Soy {name}.\n'
+        'Confirmación para la boda del viernes 18 de diciembre de 2026:\n'
+        'Ceremonia: 9:00 AM — Prefectura de San José de Areocuar.\n'
+        'Recepción: Club Ítalo Venezolano (hora por confirmar).\n'
+        f'Asistencia: {attendance}.\n'
+        f'Personas: {count}.'
+    )
     if wishes:
         message += f'\nMensaje: {wishes}'
-    return redirect('https://wa.me/' + WHATSAPP + '?' + urlencode({'text': message}), code=303)
+
+    whatsapp_url = 'https://wa.me/' + WHATSAPP + '?' + urlencode({'text': message})
+    return render_template('confirmar.html', nombre=name, mensaje=message, whatsapp_url=whatsapp_url), 200
+
+@app.get('/ping')
+def ping():
+    return 'ok', 200
 
 @app.after_request
 def security_headers(response):
     response.headers['X-Content-Type-Options'] = 'nosniff'
     response.headers['Referrer-Policy'] = 'no-referrer'
-    response.headers['Content-Security-Policy'] = "default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; frame-src 'self'; form-action 'self' https://wa.me; base-uri 'self'"
+    response.headers['Content-Security-Policy'] = (
+        "default-src 'self'; script-src 'none'; "
+        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+        "font-src 'self' https://fonts.gstatic.com; img-src 'self'; "
+        "frame-src 'self'; form-action 'self'; base-uri 'self'"
+    )
     return response
 
 if __name__ == '__main__':
