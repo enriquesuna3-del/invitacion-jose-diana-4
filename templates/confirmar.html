@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confirma por WhatsApp — José &amp; Diana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#284642;--forest-deep:#1b312e;--sage:#8aa39b;--cream:#f4eee1;--cream-soft:#faf7f0}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 18px;background:var(--cream);color:var(--forest);font-family:'Plus Jakarta Sans',Arial,sans-serif}
+.card{width:100%;max-width:540px;background:var(--cream-soft);border:1px solid rgba(40,70,66,.15);border-radius:28px;padding:34px 26px;box-shadow:0 18px 45px rgba(40,70,66,.08);text-align:center}
+.eyebrow{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--sage);font-weight:600;margin:0 0 10px}
+h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:34px;line-height:1.2;margin:0 0 12px}
+p{font-size:14px;line-height:1.7;color:rgba(40,70,66,.78);margin:0 auto 18px;max-width:420px}
+.summary{text-align:left;background:var(--cream);border:1px solid rgba(40,70,66,.12);border-radius:18px;padding:16px 18px;font-size:13px;line-height:1.9;color:rgba(40,70,66,.9);white-space:pre-line;margin:0 0 22px}
+.cta{display:block;width:100%;padding:16px 18px;border-radius:999px;background:#1faa53;color:#fff;text-decoration:none;font-weight:600;font-size:14px;letter-spacing:.04em;box-shadow:0 10px 22px rgba(31,170,83,.28)}
+.cta:hover{background:#178f45}
+.back{display:inline-block;margin-top:18px;font-size:12px;color:rgba(40,70,66,.7);text-decoration:underline;text-underline-offset:3px}
+.small{font-size:12px;color:rgba(40,70,66,.6);margin-top:16px}
+</style>
+</head>
+<body>
+<main class="card">
+<p class="eyebrow">Confirmación de asistencia</p>
+<h1>¡Gracias, {{ nombre }}!</h1>
+<p>Tu respuesta está lista. Pulsa el botón verde para abrir WhatsApp y después pulsa <strong>Enviar</strong> en el chat para que llegue a José y Diana.</p>
+<div class="summary">{{ mensaje }}</div>
+<a class="cta" href="{{ whatsapp_url }}" target="_blank" rel="noopener noreferrer">Abrir WhatsApp y enviar</a>
+<p class="small">Si el botón no abre la aplicación, escríbenos directamente al +593 95 886 7701 e indica tu nombre y si podrás acompañarnos.</p>
+<a class="back" href="/">Volver a la invitación</a>
+</main>
+</body>
+</html>
