@@ -7,8 +7,8 @@ app = Flask(__name__)
 app.config['MAX_CONTENT_LENGTH'] = 16384
 
 WHATSAPP = '593958867701'
-ECUADOR = ZoneInfo('America/Guayaquil')
-WEDDING_DATE = datetime(2026, 12, 18, 9, 0, tzinfo=ECUADOR)
+EVENT_ZONE = ZoneInfo('America/Caracas')
+WEDDING_DATE = datetime(2026, 12, 18, 10, 0, tzinfo=EVENT_ZONE)
 
 @app.get('/')
 def index():
@@ -16,7 +16,7 @@ def index():
 
 @app.get('/contador')
 def countdown():
-    remaining = max(0, int((WEDDING_DATE - datetime.now(ECUADOR)).total_seconds()))
+    remaining = max(0, int((WEDDING_DATE - datetime.now(EVENT_ZONE)).total_seconds()))
     days, remainder = divmod(remaining, 86400)
     hours, remainder = divmod(remainder, 3600)
     minutes, seconds = divmod(remainder, 60)
@@ -43,8 +43,8 @@ def confirmar():
     message = (
         f'¡Hola, José y Diana! Soy {name}.\n'
         'Confirmación para la boda del viernes 18 de diciembre de 2026:\n'
-        'Ceremonia: 9:00 AM — Prefectura de San José de Areocuar.\n'
-        'Recepción: Club Ítalo Venezolano (hora por confirmar).\n'
+        'Ceremonia: 10:00 AM — Prefectura de San José de Areocuar.\n'
+        'Recepción: 7:00 PM — San José de Areocuar, Sector Corea, Calle Los Moya.\n'
         f'Asistencia: {attendance}.\n'
         f'Personas: {count}.'
     )
